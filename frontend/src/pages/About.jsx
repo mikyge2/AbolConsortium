@@ -29,17 +29,20 @@ const About = () => {
     {
       icon: <Award className="h-8 w-8 text-secondary" />,
       title: "Excellence",
-      description: "We strive for excellence in every project, delivering solutions that exceed expectations and drive remarkable results."
+      description: "We strive for excellence in every project, delivering solutions that exceed expectations and drive remarkable results.",
+      delay: "0.1s"
     },
     {
       icon: <Lightbulb className="h-8 w-8 text-secondary" />,
       title: "Innovation",
-      description: "We embrace innovative approaches while respecting traditional business values, creating unique solutions for Ethiopian businesses."
+      description: "We embrace innovative approaches while respecting traditional business values, creating unique solutions for Ethiopian businesses.",
+      delay: "0.2s"
     },
     {
       icon: <HandHeart className="h-8 w-8 text-secondary" />,
       title: "Commitment",
-      description: "Our commitment goes beyond consulting - we're invested in your long-term success and the prosperity of Ethiopian businesses."
+      description: "Our commitment goes beyond consulting - we're invested in your long-term success and the prosperity of Ethiopian businesses.",
+      delay: "0.3s"
     }
   ];
 
