@@ -29,17 +29,33 @@ const Services = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="hero-gradient text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 fade-in">
-            Practical Solutions for Real Business Growth
-          </h1>
-          <p className="text-xl mb-8 max-w-3xl mx-auto text-gray-200 fade-in">
-            Transform your business challenges into competitive advantages with our comprehensive suite of consulting services.
-          </p>
-          <Badge variant="secondary" className="text-lg px-6 py-2 font-semibold">
-            Trusted by 500+ Ethiopian Businesses
-          </Badge>
+      <section className="hero-gradient text-white py-20 particle-bg relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30"></div>
+        <div 
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1637665759389-41818b867562?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxvZmZpY2UlMjBlbnZpcm9ubWVudHxlbnwwfHx8Ymx1ZXwxNzU2ODExNjgyfDA&ixlib=rb-4.1.0&q=85')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        ></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <div className="fade-in">
+            <div className="inline-flex items-center gap-2 bg-glass-border rounded-full px-6 py-2 mb-6 glass-card">
+              <Zap className="h-4 w-4 text-secondary" />
+              <span className="text-sm font-medium">Professional Business Solutions</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-glow">
+              Practical Solutions for Real <span className="text-secondary">Business Growth</span>
+            </h1>
+            <p className="text-xl mb-8 max-w-3xl mx-auto text-gray-200">
+              Transform your business challenges into competitive advantages with our comprehensive suite of consulting services.
+            </p>
+            <Badge variant="secondary" className="text-lg px-6 py-2 font-semibold bg-secondary/90 text-primary scale-on-hover">
+              <Sparkles className="h-4 w-4 mr-2" />
+              Trusted by 500+ Ethiopian Businesses
+            </Badge>
+          </div>
         </div>
       </section>
 
