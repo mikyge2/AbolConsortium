@@ -1,6 +1,6 @@
 from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
-from .models import *
-from .auth import create_default_admin
+from models import *
+from auth import create_default_admin
 import os
 import logging
 
