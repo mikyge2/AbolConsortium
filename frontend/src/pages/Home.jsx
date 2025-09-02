@@ -5,6 +5,51 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../co
 import { ArrowRight, CheckCircle, TrendingUp, Users, Target, Award, Heart, Zap, Sparkles, Rocket } from 'lucide-react';
 
 const Home = () => {
+  const [counters, setCounters] = useState({ businesses: 0, experience: 0, industries: 0, satisfaction: 0 });
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            animateCounters();
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    const statsSection = document.getElementById('stats-section');
+    if (statsSection) {
+      observer.observe(statsSection);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  const animateCounters = () => {
+    const targets = { businesses: 500, experience: 20, industries: 50, satisfaction: 95 };
+    const duration = 2000; // 2 seconds
+    const steps = 60;
+    const increment = duration / steps;
+
+    Object.keys(targets).forEach((key) => {
+      let current = 0;
+      const target = targets[key];
+      const step = target / steps;
+
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        setCounters((prev) => ({ ...prev, [key]: Math.floor(current) }));
+      }, increment);
+    });
+  };
   const principles = [
     {
       icon: <CheckCircle className="h-8 w-8 text-secondary" />,
