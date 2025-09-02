@@ -158,6 +158,21 @@ async def get_blog_posts(
     
     return formatted_posts
 
+@api_router.get("/blog/categories", response_model=List[str])
+async def get_blog_categories():
+    """Get all blog categories"""
+    db = get_database()
+    
+    pipeline = [
+        {"$group": {"_id": "$category"}},
+        {"$sort": {"_id": 1}}
+    ]
+    
+    result = await db.blog_posts.aggregate(pipeline).to_list(length=None)
+    categories = [item["_id"] for item in result if item["_id"]]
+    
+    return categories
+
 @api_router.get("/blog/{post_id}", response_model=dict)
 async def get_blog_post(post_id: str):
     """Get single blog post by ID"""
@@ -236,21 +251,6 @@ async def add_blog_comment(post_id: str, comment_data: CommentCreate):
         raise
     except Exception as e:
         raise HTTPException(status_code=400, detail="Invalid post ID")
-
-@api_router.get("/blog/categories", response_model=List[str])
-async def get_blog_categories():
-    """Get all blog categories"""
-    db = get_database()
-    
-    pipeline = [
-        {"$group": {"_id": "$category"}},
-        {"$sort": {"_id": 1}}
-    ]
-    
-    result = await db.blog_posts.aggregate(pipeline).to_list(length=None)
-    categories = [item["_id"] for item in result if item["_id"]]
-    
-    return categories
 
 # ==================== CONTACT ROUTES ====================
 
