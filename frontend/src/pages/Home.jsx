@@ -103,32 +103,60 @@ const Home = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="hero-gradient text-white py-20 lg:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="hero-gradient text-white py-20 lg:py-32 particle-bg relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/20"></div>
+        <div 
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1544717297-fa95b6ee9643?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBjb25zdWx0aW5nfGVufDB8fHxibHVlfDE3NTY4MTEyNzV8MA&ixlib=rb-4.1.0&q=85')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        ></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center fade-in">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Welcome to ABOL Consortium
+            <div className="inline-flex items-center gap-2 bg-glass-border rounded-full px-6 py-2 mb-6 glass-card">
+              <Sparkles className="h-4 w-4 text-secondary" />
+              <span className="text-sm font-medium">Ethiopia's Leading Business Consultancy</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 text-glow">
+              Welcome to <span className="text-secondary">ABOL</span> Consortium
             </h1>
-            <p className="text-xl md:text-2xl mb-4 text-gray-200">
+            <p className="text-xl md:text-2xl mb-4 text-gray-200 font-medium">
               Healing Businesses, Saving Families
             </p>
-            <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto font-medium">
+            <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto font-medium text-secondary">
               We Diagnose, Treat and Heal Ailing Businesses
             </p>
             <p className="text-lg mb-12 max-w-4xl mx-auto text-gray-300 leading-relaxed">
               Ethiopia's leading consultancy for solving operational challenges and driving profitability, 
               particularly in the manufacturing sector. We transform struggling businesses into thriving enterprises.
             </p>
-            <Button 
-              asChild 
-              size="lg"
-              className="btn-secondary text-lg px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl"
-            >
-              <Link to="/contact" className="inline-flex items-center gap-2">
-                Let's Transform Your Business Today! Contact Us
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                asChild 
+                size="lg"
+                className="btn-secondary text-lg px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl scale-on-hover"
+              >
+                <Link to="/contact" className="inline-flex items-center gap-2">
+                  <Rocket className="h-5 w-5" />
+                  Transform Your Business Today!
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </Button>
+              <Button 
+                asChild 
+                variant="outline" 
+                size="lg" 
+                className="btn-glass text-lg px-8 py-4 rounded-full font-semibold"
+              >
+                <Link to="/services" className="inline-flex items-center gap-2">
+                  <Sparkles className="h-5 w-5" />
+                  Explore Our Services
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
