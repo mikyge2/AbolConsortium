@@ -11,7 +11,10 @@ import {
   Target, 
   Briefcase, 
   ArrowRight, 
-  CheckCircle 
+  CheckCircle,
+  Sparkles,
+  Zap,
+  Rocket
 } from 'lucide-react';
 
 const Services = () => {
