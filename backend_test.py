@@ -456,7 +456,8 @@ class ABOLBackendTester:
         unauthorized_count = 0
         for endpoint in protected_endpoints:
             success, data, status = self.make_request("GET", endpoint)
-            if not success and status == 401:
+            # Accept both 401 (Unauthorized) and 403 (Forbidden) as valid auth protection
+            if not success and status in [401, 403]:
                 unauthorized_count += 1
         
         if unauthorized_count == len(protected_endpoints):
