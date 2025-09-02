@@ -70,14 +70,29 @@ const About = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="hero-gradient text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 fade-in">
-            About ABOL Consortium
-          </h1>
-          <p className="text-xl mb-8 max-w-3xl mx-auto text-gray-200 fade-in">
-            Ethiopia's beacon of hope for businesses, investments, and startups seeking transformation and sustainable growth.
-          </p>
+      <section className="hero-gradient text-white py-20 particle-bg relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30"></div>
+        <div 
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1573497701175-00c200fd57f0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxjb3Jwb3JhdGUlMjB0ZWFtJTIwbWVldGluZ3xlbnwwfHx8Ymx1ZXwxNzU2ODExNjc3fDA&ixlib=rb-4.1.0&q=85')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        ></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <div className="fade-in">
+            <div className="inline-flex items-center gap-2 bg-glass-border rounded-full px-6 py-2 mb-6 glass-card">
+              <Sparkles className="h-4 w-4 text-secondary" />
+              <span className="text-sm font-medium">Meet Our Expert Team</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-glow">
+              About <span className="text-secondary">ABOL</span> Consortium
+            </h1>
+            <p className="text-xl mb-8 max-w-3xl mx-auto text-gray-200">
+              Ethiopia's beacon of hope for businesses, investments, and startups seeking transformation and sustainable growth.
+            </p>
+          </div>
         </div>
       </section>
 
