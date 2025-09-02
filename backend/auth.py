@@ -6,7 +6,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from motor.motor_asyncio import AsyncIOMotorDatabase
-from .models import AdminUser, TokenData
+from models import AdminUser, TokenData
 
 # Security
 security = HTTPBearer()
