@@ -7,9 +7,6 @@ from bson import ObjectId
 import uuid
 
 # Custom ObjectId type for Pydantic v2
-from pydantic import GetJsonSchemaHandler
-from pydantic.json_schema import JsonSchemaValue
-from pydantic_core import core_schema
 
 class PyObjectId(ObjectId):
     @classmethod
