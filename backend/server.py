@@ -10,16 +10,16 @@ from typing import List, Optional
 from bson import ObjectId
 
 # Import our custom modules
-from .database import connect_to_mongo, close_mongo_connection, get_database
-from .models import *
-from .auth import (
+from database import connect_to_mongo, close_mongo_connection, get_database
+from models import *
+from auth import (
     authenticate_user, 
     create_access_token, 
     get_current_user, 
     security,
     hash_password
 )
-from .email_service import email_service
+from email_service import email_service
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
