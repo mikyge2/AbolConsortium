@@ -13,7 +13,7 @@ from typing import Dict, Any, Optional
 class ABOLBackendTester:
     def __init__(self):
         # Use the production URL from frontend/.env
-        self.base_url = "https://ethiopian-consult.preview.emergentagent.com/api"
+        self.base_url = "https://next-gen-site-3.preview.emergentagent.com/api"
         self.admin_credentials = {
             "username": "admin",
             "password": "admin123"
