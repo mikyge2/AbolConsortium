@@ -64,21 +64,21 @@ const Header = () => {
           {/* Mobile Navigation */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="hover:bg-primary/10">
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+            <SheetContent side="right" className="w-[300px] sm:w-[400px] glass-card">
               <div className="flex flex-col space-y-4 mt-8">
                 {navigation.map((item) => (
                   <Link
                     key={item.name}
                     to={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`text-lg font-medium transition-colors duration-200 py-2 ${
+                    className={`text-lg font-medium transition-all duration-300 py-2 px-4 rounded-lg ${
                       isActive(item.href)
-                        ? 'text-primary font-semibold'
-                        : 'text-gray-700 hover:text-primary'
+                        ? 'text-primary font-semibold bg-primary/10'
+                        : 'text-gray-700 hover:text-primary hover:bg-primary/5'
                     }`}
                   >
                     {item.name}
@@ -86,7 +86,7 @@ const Header = () => {
                 ))}
                 <Button 
                   asChild
-                  className="bg-secondary hover:bg-secondary/90 text-primary font-semibold mt-4"
+                  className="bg-gradient-to-r from-secondary to-accent hover:from-accent hover:to-secondary text-primary font-semibold mt-4 scale-on-hover"
                   onClick={() => setIsOpen(false)}
                 >
                   <Link to="/contact">Get Started</Link>
