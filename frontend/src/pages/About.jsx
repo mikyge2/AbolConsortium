@@ -139,10 +139,10 @@ const About = () => {
       </section>
 
       {/* What Sets Us Apart */}
-      <section className="py-20 section-gradient">
+      <section className="py-20 futuristic-gradient relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">What Sets Us Apart</h2>
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4 text-glow">What Sets Us Apart</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               Our unique combination of local expertise and international best practices makes us the preferred partner for business transformation.
             </p>
@@ -150,10 +150,16 @@ const About = () => {
           
           <div className="grid md:grid-cols-3 gap-8">
             {whatSetsUsApart.map((item, index) => (
-              <Card key={index} className="card-hover">
+              <Card 
+                key={index} 
+                className="card-glow perspective-card stagger-item"
+                style={{ animationDelay: item.delay }}
+              >
                 <CardHeader>
                   <div className="flex items-center space-x-3 mb-2">
-                    {item.icon}
+                    <div className="w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center">
+                      {item.icon}
+                    </div>
                     <CardTitle className="text-lg text-primary">{item.title}</CardTitle>
                   </div>
                 </CardHeader>
