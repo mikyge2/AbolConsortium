@@ -207,6 +207,43 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Mission & Vision Cards */}
+      <section className="py-20 futuristic-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-8">
+            <Card className="card-glow text-center slide-in-left">
+              <CardHeader>
+                <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center shadow-lg pulse-glow">
+                  <Heart className="h-10 w-10 text-white" />
+                </div>
+                <CardTitle className="text-2xl text-primary mb-4">Our Mission</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-700 leading-relaxed">
+                  To provide tailored solutions that optimize operations, enhance profitability, and ensure long-term business success. 
+                  We are committed to healing businesses and strengthening the families that depend on them.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="card-glow text-center slide-in-right">
+              <CardHeader>
+                <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-secondary to-accent rounded-full flex items-center justify-center shadow-lg pulse-glow">
+                  <Sparkles className="h-10 w-10 text-primary" />
+                </div>
+                <CardTitle className="text-2xl text-primary mb-4">Our Vision</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-700 leading-relaxed">
+                  To be the beacon of hope for businesses, investments, and startups across Ethiopia and beyond. 
+                  We envision a thriving business ecosystem where every enterprise succeeds.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Core Principles */}
       <section className="py-20 section-gradient">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
