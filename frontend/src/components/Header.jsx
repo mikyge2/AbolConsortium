@@ -19,16 +19,16 @@ const Header = () => {
   const isActive = (href) => location.pathname === href;
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+    <header className="bg-white/95 backdrop-filter backdrop-blur-lg shadow-sm border-b border-gray-100 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+          <Link to="/" className="flex items-center space-x-3 group">
+            <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
               <span className="text-white font-bold text-lg">A</span>
             </div>
             <div>
-              <h1 className="text-xl font-bold text-primary">ABOL</h1>
+              <h1 className="text-xl font-bold text-primary group-hover:text-secondary transition-colors">ABOL</h1>
               <p className="text-xs text-gray-600 -mt-1">Consortium</p>
             </div>
           </Link>
@@ -39,20 +39,25 @@ const Header = () => {
               <Link
                 key={item.name}
                 to={item.href}
-                className={`text-sm font-medium transition-colors duration-200 ${
+                className={`text-sm font-medium transition-all duration-300 relative group ${
                   isActive(item.href)
-                    ? 'text-primary border-b-2 border-primary pb-1'
+                    ? 'text-primary'
                     : 'text-gray-700 hover:text-primary'
                 }`}
               >
                 {item.name}
+                <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary transition-all duration-300 group-hover:w-full ${
+                  isActive(item.href) ? 'w-full' : ''
+                }`}></span>
               </Link>
             ))}
             <Button 
               asChild
-              className="bg-secondary hover:bg-secondary/90 text-primary font-semibold"
+              className="bg-gradient-to-r from-secondary to-accent hover:from-accent hover:to-secondary text-primary font-semibold scale-on-hover shadow-lg"
             >
-              <Link to="/contact">Get Started</Link>
+              <Link to="/contact" className="inline-flex items-center gap-2">
+                Get Started
+              </Link>
             </Button>
           </nav>
 
