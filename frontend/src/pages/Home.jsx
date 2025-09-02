@@ -1,0 +1,242 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { ArrowRight, CheckCircle, TrendingUp, Users, Target, Award, Heart } from 'lucide-react';
+
+const Home = () => {
+  const principles = [
+    {
+      icon: <CheckCircle className="h-8 w-8 text-secondary" />,
+      title: "Practical Solutions",
+      description: "Real-world strategies that deliver measurable results for your business."
+    },
+    {
+      icon: <Award className="h-8 w-8 text-secondary" />,
+      title: "Proven Expertise",
+      description: "Over 20 years of experience in transforming Ethiopian businesses."
+    },
+    {
+      icon: <TrendingUp className="h-8 w-8 text-secondary" />,
+      title: "Commitment to Growth",
+      description: "Dedicated to your long-term success and sustainable business growth."
+    }
+  ];
+
+  const whyChooseUs = [
+    {
+      title: "Results-Driven Approach",
+      description: "We focus on delivering tangible outcomes that impact your bottom line.",
+      icon: <Target className="h-6 w-6 text-primary" />
+    },
+    {
+      title: "Proven Expertise",
+      description: "Decades of experience in Ethiopian business landscape and manufacturing sector.",
+      icon: <Award className="h-6 w-6 text-primary" />
+    },
+    {
+      title: "Holistic Solutions",
+      description: "Comprehensive approach addressing all aspects of your business challenges.",
+      icon: <Users className="h-6 w-6 text-primary" />
+    }
+  ];
+
+  const serviceHighlights = [
+    "Business Strategy & Operations Management",
+    "Financial & Cost Management",
+    "Executive Training & Leadership Development",
+    "Brand Building & Market Expansion",
+    "Business Advisory & Investment Support"
+  ];
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="hero-gradient text-white py-20 lg:py-32">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center fade-in">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+              Welcome to ABOL Consortium
+            </h1>
+            <p className="text-xl md:text-2xl mb-4 text-gray-200">
+              Healing Businesses, Saving Families
+            </p>
+            <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto font-medium">
+              We Diagnose, Treat and Heal Ailing Businesses
+            </p>
+            <p className="text-lg mb-12 max-w-4xl mx-auto text-gray-300 leading-relaxed">
+              Ethiopia's leading consultancy for solving operational challenges and driving profitability, 
+              particularly in the manufacturing sector. We transform struggling businesses into thriving enterprises.
+            </p>
+            <Button 
+              asChild 
+              size="lg"
+              className="btn-secondary text-lg px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl"
+            >
+              <Link to="/contact" className="inline-flex items-center gap-2">
+                Let's Transform Your Business Today! Contact Us
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Story Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="slide-up">
+              <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6">Our Story</h2>
+              <div className="space-y-6 text-gray-700 leading-relaxed">
+                <p className="text-lg">
+                  Founded by <strong>Engineer Getu Kebede</strong>, ABOL Consortium was born from a simple yet powerful belief: 
+                  every struggling business has the potential to thrive, and every thriving business supports families and communities.
+                </p>
+                <p>
+                  The name <strong>"ABOL"</strong> carries deep meaning in Ethiopian culture - it represents the first round of coffee, 
+                  symbolizing new beginnings, fresh starts, and the energy needed to tackle challenges head-on.
+                </p>
+                <p>
+                  Our philosophy centers on <strong>"saving families through business healing."</strong> We understand that behind 
+                  every business challenge are real people - employees, owners, and their families who depend on the business's success.
+                </p>
+                <p className="font-medium text-primary">
+                  When we heal a business, we don't just improve numbers - we secure livelihoods, preserve dreams, and strengthen communities.
+                </p>
+              </div>
+            </div>
+            <div className="slide-up">
+              <div className="bg-gradient-to-br from-primary/5 to-secondary/10 p-8 rounded-2xl">
+                <div className="text-center mb-6">
+                  <Heart className="h-16 w-16 text-primary mx-auto mb-4" />
+                  <h3 className="text-2xl font-bold text-primary mb-2">Our Mission</h3>
+                  <p className="text-gray-700">
+                    To provide tailored solutions that optimize operations, enhance profitability, and ensure long-term business success.
+                  </p>
+                </div>
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-primary mb-2">Our Vision</h3>
+                  <p className="text-gray-700">
+                    To be the beacon of hope for businesses, investments, and startups across Ethiopia and beyond.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Principles */}
+      <section className="py-20 section-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Our Core Principles</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              The foundation of everything we do is built on these unwavering principles that guide our approach to business transformation.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {principles.map((principle, index) => (
+              <Card key={index} className="card-hover text-center">
+                <CardHeader>
+                  <div className="flex justify-center mb-4">
+                    {principle.icon}
+                  </div>
+                  <CardTitle className="text-xl text-primary">{principle.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-gray-600">
+                    {principle.description}
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Service Highlights */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">What We Do</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Comprehensive business solutions designed to address every aspect of your operational challenges.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {serviceHighlights.map((service, index) => (
+              <div key={index} className="flex items-center space-x-3 p-4 rounded-lg border border-gray-200 hover:border-primary/30 transition-colors">
+                <CheckCircle className="h-6 w-6 text-secondary flex-shrink-0" />
+                <span className="text-gray-700 font-medium">{service}</span>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <Button asChild size="lg" className="btn-primary">
+              <Link to="/services" className="inline-flex items-center gap-2">
+                Explore All Services
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="py-20 section-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Why Choose ABOL Consortium?</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              We bring unique value through our deep understanding of Ethiopian business culture combined with international best practices.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {whyChooseUs.map((item, index) => (
+              <Card key={index} className="card-hover">
+                <CardHeader>
+                  <div className="flex items-center space-x-3 mb-2">
+                    {item.icon}
+                    <CardTitle className="text-lg text-primary">{item.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-gray-600">
+                    {item.description}
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 hero-gradient text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            Ready to Transform Your Business?
+          </h2>
+          <p className="text-xl mb-8 text-gray-200">
+            Join the hundreds of Ethiopian businesses that have achieved remarkable growth with our guidance.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button asChild size="lg" className="btn-secondary text-lg px-8 py-4">
+              <Link to="/contact" className="inline-flex items-center gap-2">
+                Start Your Transformation
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-primary">
+              <Link to="/about">Learn More About Us</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Home;

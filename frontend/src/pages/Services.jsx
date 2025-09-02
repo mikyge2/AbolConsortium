@@ -1,0 +1,218 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { mockServices } from '../mockData';
+import { 
+  TrendingUp, 
+  DollarSign, 
+  Users, 
+  Target, 
+  Briefcase, 
+  ArrowRight, 
+  CheckCircle 
+} from 'lucide-react';
+
+const Services = () => {
+  const iconMap = {
+    TrendingUp: <TrendingUp className="h-8 w-8 text-primary" />,
+    DollarSign: <DollarSign className="h-8 w-8 text-primary" />,
+    Users: <Users className="h-8 w-8 text-primary" />,
+    Target: <Target className="h-8 w-8 text-primary" />,
+    Briefcase: <Briefcase className="h-8 w-8 text-primary" />
+  };
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="hero-gradient text-white py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 fade-in">
+            Practical Solutions for Real Business Growth
+          </h1>
+          <p className="text-xl mb-8 max-w-3xl mx-auto text-gray-200 fade-in">
+            Transform your business challenges into competitive advantages with our comprehensive suite of consulting services.
+          </p>
+          <Badge variant="secondary" className="text-lg px-6 py-2 font-semibold">
+            Trusted by 500+ Ethiopian Businesses
+          </Badge>
+        </div>
+      </section>
+
+      {/* Services Grid */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12">
+            {mockServices.map((service, index) => (
+              <Card key={service.id} className="card-hover slide-up">
+                <CardHeader>
+                  <div className="flex items-start space-x-4">
+                    <div className="bg-primary/10 p-3 rounded-lg">
+                      {iconMap[service.icon]}
+                    </div>
+                    <div className="flex-1">
+                      <CardTitle className="text-xl text-primary mb-2">
+                        {service.title}
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        {service.description}
+                      </CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800 mb-3">Key Features:</h4>
+                    {service.features.map((feature, featureIndex) => (
+                      <div key={featureIndex} className="flex items-start space-x-3">
+                        <CheckCircle className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Process Section */}
+      <section className="py-20 section-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Our Proven Process</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              We follow a systematic approach to ensure maximum impact and sustainable results for your business.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-4 gap-8">
+            {[
+              {
+                step: "01",
+                title: "Diagnose",
+                description: "Comprehensive business health assessment to identify core issues and opportunities."
+              },
+              {
+                step: "02", 
+                title: "Analyze",
+                description: "Deep dive into your operations, finances, and market position to understand root causes."
+              },
+              {
+                step: "03",
+                title: "Treat",
+                description: "Implement targeted solutions and strategies tailored to your specific business needs."
+              },
+              {
+                step: "04",
+                title: "Heal",
+                description: "Monitor progress and ensure sustainable growth with ongoing support and optimization."
+              }
+            ].map((process, index) => (
+              <div key={index} className="text-center group">
+                <div className="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 group-hover:bg-secondary group-hover:text-primary transition-colors">
+                  {process.step}
+                </div>
+                <h3 className="text-xl font-semibold text-primary mb-2">{process.title}</h3>
+                <p className="text-gray-600">{process.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Industries We Serve */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Industries We Serve</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Our expertise spans across various sectors of the Ethiopian economy, with specialized focus on manufacturing.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {[
+              "Manufacturing", "Textile & Apparel", "Food Processing", "Construction",
+              "Retail & Distribution", "Import/Export", "Agriculture", "Technology",
+              "Healthcare", "Education", "Hospitality", "Transportation"
+            ].map((industry, index) => (
+              <div key={index} className="bg-gradient-to-br from-primary/5 to-secondary/10 p-6 rounded-lg text-center hover:shadow-lg transition-shadow">
+                <h3 className="font-semibold text-primary">{industry}</h3>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Success Stories Preview */}
+      <section className="py-20 section-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Success Stories</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Real results from real businesses across Ethiopia.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                metric: "40%",
+                description: "Average productivity increase in manufacturing clients",
+                industry: "Manufacturing"
+              },
+              {
+                metric: "60%",
+                description: "Improvement in cash flow management for retail businesses",
+                industry: "Retail"
+              },
+              {
+                metric: "25%",
+                description: "Cost reduction achieved through operational optimization",
+                industry: "Various"
+              }
+            ].map((stat, index) => (
+              <Card key={index} className="text-center card-hover">
+                <CardHeader>
+                  <div className="text-4xl font-bold text-primary mb-2">{stat.metric}</div>
+                  <Badge variant="outline" className="mx-auto">{stat.industry}</Badge>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700">{stat.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 hero-gradient text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            Need a Custom Solution?
+          </h2>
+          <p className="text-xl mb-8 text-gray-200">
+            Every business is unique. Let's discuss how we can tailor our expertise to address your specific challenges and goals.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button asChild size="lg" className="btn-secondary text-lg px-8 py-4">
+              <Link to="/contact" className="inline-flex items-center gap-2">
+                Contact Us for a Consultation
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-primary">
+              <Link to="/about">Meet Our Expert Team</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Services;

@@ -1,0 +1,306 @@
+import React, { useState } from 'react';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
+import { Badge } from '../components/ui/badge';
+import { mockTeamMembers } from '../mockData';
+import { Link } from 'react-router-dom';
+import { 
+  Award, 
+  Target, 
+  Heart, 
+  Users2, 
+  ArrowRight, 
+  Star, 
+  BookOpen, 
+  TrendingUp,
+  Shield,
+  Lightbulb,
+  HandHeart
+} from 'lucide-react';
+
+const About = () => {
+  const [selectedMember, setSelectedMember] = useState(null);
+
+  const values = [
+    {
+      icon: <Award className="h-8 w-8 text-secondary" />,
+      title: "Excellence",
+      description: "We strive for excellence in every project, delivering solutions that exceed expectations and drive remarkable results."
+    },
+    {
+      icon: <Lightbulb className="h-8 w-8 text-secondary" />,
+      title: "Innovation",
+      description: "We embrace innovative approaches while respecting traditional business values, creating unique solutions for Ethiopian businesses."
+    },
+    {
+      icon: <HandHeart className="h-8 w-8 text-secondary" />,
+      title: "Commitment",
+      description: "Our commitment goes beyond consulting - we're invested in your long-term success and the prosperity of Ethiopian businesses."
+    }
+  ];
+
+  const whatSetsUsApart = [
+    {
+      title: "Results-Driven Approach",
+      description: "We measure our success by your success. Every strategy is designed to deliver measurable, sustainable results.",
+      icon: <TrendingUp className="h-6 w-6 text-primary" />
+    },
+    {
+      title: "Proven Expertise",
+      description: "Two decades of hands-on experience in Ethiopian business landscape, particularly in manufacturing and operations.",
+      icon: <Shield className="h-6 w-6 text-primary" />
+    },
+    {
+      title: "Holistic Approach",
+      description: "We don't just solve isolated problems - we transform entire business ecosystems for comprehensive growth.",
+      icon: <Target className="h-6 w-6 text-primary" />
+    }
+  ];
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="hero-gradient text-white py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 fade-in">
+            About ABOL Consortium
+          </h1>
+          <p className="text-xl mb-8 max-w-3xl mx-auto text-gray-200 fade-in">
+            Ethiopia's beacon of hope for businesses, investments, and startups seeking transformation and sustainable growth.
+          </p>
+        </div>
+      </section>
+
+      {/* Mission & Vision */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="slide-up">
+              <div className="bg-gradient-to-br from-primary/5 to-secondary/10 p-8 rounded-2xl">
+                <Heart className="h-12 w-12 text-primary mb-6" />
+                <h2 className="text-3xl font-bold text-primary mb-4">Our Mission</h2>
+                <p className="text-lg text-gray-700 leading-relaxed">
+                  To provide tailored solutions that optimize operations, enhance profitability, and ensure long-term business success. 
+                  We are committed to healing businesses and, in doing so, strengthening the families and communities that depend on them.
+                </p>
+              </div>
+            </div>
+            <div className="slide-up">
+              <div className="bg-gradient-to-br from-secondary/5 to-primary/10 p-8 rounded-2xl">
+                <Star className="h-12 w-12 text-secondary mb-6" />
+                <h2 className="text-3xl font-bold text-primary mb-4">Our Vision</h2>
+                <p className="text-lg text-gray-700 leading-relaxed">
+                  To be the beacon of hope for businesses, investments, and startups across Ethiopia and beyond. 
+                  We envision a thriving business ecosystem where every enterprise has the tools and guidance needed to succeed.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What Sets Us Apart */}
+      <section className="py-20 section-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">What Sets Us Apart</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Our unique combination of local expertise and international best practices makes us the preferred partner for business transformation.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {whatSetsUsApart.map((item, index) => (
+              <Card key={index} className="card-hover">
+                <CardHeader>
+                  <div className="flex items-center space-x-3 mb-2">
+                    {item.icon}
+                    <CardTitle className="text-lg text-primary">{item.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-gray-600">
+                    {item.description}
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Team */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Meet Our Expert Team</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Our diverse team of experts brings decades of combined experience in transforming Ethiopian businesses across various sectors.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {mockTeamMembers.map((member) => (
+              <Dialog key={member.id}>
+                <DialogTrigger asChild>
+                  <Card className="card-hover cursor-pointer group">
+                    <CardHeader className="text-center">
+                      <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden group-hover:scale-105 transition-transform">
+                        <img 
+                          src={member.image} 
+                          alt={member.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <CardTitle className="text-xl text-primary">{member.name}</CardTitle>
+                      <CardDescription className="text-secondary font-semibold">
+                        {member.position}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-center">
+                      <div className="flex flex-wrap gap-2 justify-center mb-4">
+                        {member.expertise.slice(0, 2).map((skill, index) => (
+                          <Badge key={index} variant="outline" className="text-xs">
+                            {skill}
+                          </Badge>
+                        ))}
+                      </div>
+                      <p className="text-sm text-gray-600 mb-4">
+                        {member.bio.substring(0, 100)}...
+                      </p>
+                      <Button variant="outline" size="sm" className="group-hover:bg-primary group-hover:text-white transition-colors">
+                        View Profile
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </DialogTrigger>
+                
+                <DialogContent className="max-w-2xl">
+                  <DialogHeader>
+                    <div className="flex items-start space-x-6 mb-4">
+                      <div className="w-24 h-24 rounded-full overflow-hidden flex-shrink-0">
+                        <img 
+                          src={member.image} 
+                          alt={member.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div>
+                        <DialogTitle className="text-2xl text-primary mb-2">{member.name}</DialogTitle>
+                        <p className="text-secondary font-semibold text-lg mb-2">{member.position}</p>
+                        <div className="flex items-center space-x-2 text-gray-600">
+                          <BookOpen className="h-4 w-4" />
+                          <span className="text-sm">{member.education}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </DialogHeader>
+                  
+                  <DialogDescription asChild>
+                    <div className="space-y-6">
+                      <p className="text-gray-700 leading-relaxed">{member.bio}</p>
+                      
+                      <div>
+                        <h4 className="font-semibold text-primary mb-3">Areas of Expertise</h4>
+                        <div className="flex flex-wrap gap-2">
+                          {member.expertise.map((skill, index) => (
+                            <Badge key={index} className="bg-primary/10 text-primary hover:bg-primary hover:text-white">
+                              {skill}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </DialogDescription>
+                </DialogContent>
+              </Dialog>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Values */}
+      <section className="py-20 section-gradient">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Our Values</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              These core values guide every decision we make and every solution we provide.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {values.map((value, index) => (
+              <Card key={index} className="card-hover text-center">
+                <CardHeader>
+                  <div className="flex justify-center mb-4">
+                    {value.icon}
+                  </div>
+                  <CardTitle className="text-xl text-primary">{value.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-gray-600">
+                    {value.description}
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Company Stats */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Our Impact</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Numbers that reflect our commitment to transforming Ethiopian businesses.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-8">
+            {[
+              { number: "500+", label: "Businesses Transformed" },
+              { number: "20+", label: "Years of Experience" },
+              { number: "50+", label: "Industries Served" },
+              { number: "95%", label: "Client Satisfaction Rate" }
+            ].map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.number}</div>
+                <p className="text-gray-600 font-medium">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 hero-gradient text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            Ready to Join Our Success Stories?
+          </h2>
+          <p className="text-xl mb-8 text-gray-200">
+            Let our experienced team help you transform your business challenges into competitive advantages.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button asChild size="lg" className="btn-secondary text-lg px-8 py-4">
+              <Link to="/contact" className="inline-flex items-center gap-2">
+                Start Your Transformation Journey
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-primary">
+              <Link to="/services">Explore Our Services</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default About;
