@@ -52,19 +52,22 @@ const Home = () => {
   };
   const principles = [
     {
-      icon: <CheckCircle className="h-8 w-8 text-secondary" />,
+      icon: <Zap className="h-8 w-8 text-secondary" />,
       title: "Practical Solutions",
-      description: "Real-world strategies that deliver measurable results for your business."
+      description: "Real-world strategies that deliver measurable results for your business.",
+      delay: "0.1s"
     },
     {
       icon: <Award className="h-8 w-8 text-secondary" />,
       title: "Proven Expertise",
-      description: "Over 20 years of experience in transforming Ethiopian businesses."
+      description: "Over 20 years of experience in transforming Ethiopian businesses.",
+      delay: "0.2s"
     },
     {
-      icon: <TrendingUp className="h-8 w-8 text-secondary" />,
+      icon: <Rocket className="h-8 w-8 text-secondary" />,
       title: "Commitment to Growth",
-      description: "Dedicated to your long-term success and sustainable business growth."
+      description: "Dedicated to your long-term success and sustainable business growth.",
+      delay: "0.3s"
     }
   ];
 
