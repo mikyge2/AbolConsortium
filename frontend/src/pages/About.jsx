@@ -175,22 +175,30 @@ const About = () => {
       </section>
 
       {/* Our Team */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Meet Our Expert Team</h2>
+      <section className="py-20 bg-white relative">
+        <div 
+          className="absolute inset-0 opacity-5"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1618544976420-1f213fcf2052?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHw0fHxjb3Jwb3JhdGUlMjB0ZWFtJTIwbWVldGluZ3xlbnwwfHx8Ymx1ZXwxNzU2ODExNjc3fDA&ixlib=rb-4.1.0&q=85')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        ></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4 text-glow">Meet Our Expert Team</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               Our diverse team of experts brings decades of combined experience in transforming Ethiopian businesses across various sectors.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {mockTeamMembers.map((member) => (
+            {mockTeamMembers.map((member, index) => (
               <Dialog key={member.id}>
                 <DialogTrigger asChild>
-                  <Card className="card-hover cursor-pointer group">
+                  <Card className={`card-glow cursor-pointer group perspective-card stagger-item`}>
                     <CardHeader className="text-center">
-                      <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden group-hover:scale-105 transition-transform">
+                      <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden group-hover:scale-105 transition-transform shadow-lg">
                         <img 
                           src={member.image} 
                           alt={member.name}
@@ -204,8 +212,8 @@ const About = () => {
                     </CardHeader>
                     <CardContent className="text-center">
                       <div className="flex flex-wrap gap-2 justify-center mb-4">
-                        {member.expertise.slice(0, 2).map((skill, index) => (
-                          <Badge key={index} variant="outline" className="text-xs">
+                        {member.expertise.slice(0, 2).map((skill, skillIndex) => (
+                          <Badge key={skillIndex} variant="outline" className="text-xs border-primary/30">
                             {skill}
                           </Badge>
                         ))}
@@ -213,7 +221,8 @@ const About = () => {
                       <p className="text-sm text-gray-600 mb-4">
                         {member.bio.substring(0, 100)}...
                       </p>
-                      <Button variant="outline" size="sm" className="group-hover:bg-primary group-hover:text-white transition-colors">
+                      <Button variant="outline" size="sm" className="group-hover:bg-primary group-hover:text-white transition-colors scale-on-hover">
+                        <Zap className="h-4 w-4 mr-2" />
                         View Profile
                         <ArrowRight className="h-4 w-4 ml-2" />
                       </Button>
@@ -221,10 +230,10 @@ const About = () => {
                   </Card>
                 </DialogTrigger>
                 
-                <DialogContent className="max-w-2xl">
+                <DialogContent className="max-w-2xl glass-card">
                   <DialogHeader>
                     <div className="flex items-start space-x-6 mb-4">
-                      <div className="w-24 h-24 rounded-full overflow-hidden flex-shrink-0">
+                      <div className="w-24 h-24 rounded-full overflow-hidden flex-shrink-0 shadow-lg">
                         <img 
                           src={member.image} 
                           alt={member.name}
@@ -249,8 +258,11 @@ const About = () => {
                       <div>
                         <h4 className="font-semibold text-primary mb-3">Areas of Expertise</h4>
                         <div className="flex flex-wrap gap-2">
-                          {member.expertise.map((skill, index) => (
-                            <Badge key={index} className="bg-primary/10 text-primary hover:bg-primary hover:text-white">
+                          {member.expertise.map((skill, skillIndex) => (
+                            <Badge 
+                              key={skillIndex} 
+                              className="bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors"
+                            >
                               {skill}
                             </Badge>
                           ))}
