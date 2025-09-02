@@ -16,7 +16,10 @@ import {
   TrendingUp,
   Shield,
   Lightbulb,
-  HandHeart
+  HandHeart,
+  Sparkles,
+  Zap,
+  Rocket
 } from 'lucide-react';
 
 const About = () => {
