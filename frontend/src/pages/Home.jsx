@@ -162,44 +162,45 @@ const Home = () => {
       </section>
 
       {/* Our Story Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 bg-white relative">
+        <div className="absolute inset-0 bg-mesh opacity-30"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="slide-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6">Our Story</h2>
+            <div className="slide-in-left">
+              <div className="relative">
+                <div 
+                  className="w-full h-96 rounded-2xl shadow-2xl overflow-hidden"
+                  style={{
+                    backgroundImage: `url('https://images.unsplash.com/photo-1580982330720-bd5e0fed108b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMHRlY2hub2xvZ3l8ZW58MHx8fGJsdWV8MTc1NjgxMTI2OHww&ixlib=rb-4.1.0&q=85')`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center'
+                  }}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-tr from-primary/60 via-transparent to-secondary/20"></div>
+                </div>
+                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary rounded-full flex items-center justify-center shadow-lg float-animation">
+                  <Zap className="h-16 w-16 text-primary" />
+                </div>
+              </div>
+            </div>
+            <div className="slide-in-right">
+              <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6 text-glow">Our Story</h2>
               <div className="space-y-6 text-gray-700 leading-relaxed">
                 <p className="text-lg">
-                  Founded by <strong>Engineer Getu Kebede</strong>, ABOL Consortium was born from a simple yet powerful belief: 
+                  Founded by <strong className="text-primary">Engineer Getu Kebede</strong>, ABOL Consortium was born from a simple yet powerful belief: 
                   every struggling business has the potential to thrive, and every thriving business supports families and communities.
                 </p>
                 <p>
-                  The name <strong>"ABOL"</strong> carries deep meaning in Ethiopian culture - it represents the first round of coffee, 
+                  The name <strong className="text-secondary">"ABOL"</strong> carries deep meaning in Ethiopian culture - it represents the first round of coffee, 
                   symbolizing new beginnings, fresh starts, and the energy needed to tackle challenges head-on.
                 </p>
                 <p>
-                  Our philosophy centers on <strong>"saving families through business healing."</strong> We understand that behind 
+                  Our philosophy centers on <strong className="text-primary">"saving families through business healing."</strong> We understand that behind 
                   every business challenge are real people - employees, owners, and their families who depend on the business's success.
                 </p>
-                <p className="font-medium text-primary">
+                <p className="font-medium text-primary bg-primary/5 p-4 rounded-lg border-l-4 border-primary">
                   When we heal a business, we don't just improve numbers - we secure livelihoods, preserve dreams, and strengthen communities.
                 </p>
-              </div>
-            </div>
-            <div className="slide-up">
-              <div className="bg-gradient-to-br from-primary/5 to-secondary/10 p-8 rounded-2xl">
-                <div className="text-center mb-6">
-                  <Heart className="h-16 w-16 text-primary mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-primary mb-2">Our Mission</h3>
-                  <p className="text-gray-700">
-                    To provide tailored solutions that optimize operations, enhance profitability, and ensure long-term business success.
-                  </p>
-                </div>
-                <div className="text-center">
-                  <h3 className="text-2xl font-bold text-primary mb-2">Our Vision</h3>
-                  <p className="text-gray-700">
-                    To be the beacon of hope for businesses, investments, and startups across Ethiopia and beyond.
-                  </p>
-                </div>
               </div>
             </div>
           </div>
