@@ -324,20 +324,26 @@ const Home = () => {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20 section-gradient">
+      <section className="py-20 futuristic-gradient">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Why Choose ABOL Consortium?</h2>
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4 text-glow">Why Choose ABOL Consortium?</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               We bring unique value through our deep understanding of Ethiopian business culture combined with international best practices.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {whyChooseUs.map((item, index) => (
-              <Card key={index} className="card-hover">
+              <Card 
+                key={index} 
+                className="card-glow perspective-card stagger-item"
+                style={{ animationDelay: item.delay }}
+              >
                 <CardHeader>
                   <div className="flex items-center space-x-3 mb-2">
-                    {item.icon}
+                    <div className="w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center">
+                      {item.icon}
+                    </div>
                     <CardTitle className="text-lg text-primary">{item.title}</CardTitle>
                   </div>
                 </CardHeader>
@@ -345,6 +351,48 @@ const Home = () => {
                   <CardDescription className="text-gray-600">
                     {item.description}
                   </CardDescription>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Statistics Section */}
+      <section id="stats-section" className="py-20 bg-white relative overflow-hidden">
+        <div 
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1606588984221-7ab3e2bb038a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBjb25zdWx0aW5nfGVufDB8fHxibHVlfDE3NTY4MTEyNzV8MA&ixlib=rb-4.1.0&q=85')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-secondary/10"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4 text-glow">Our Impact in Numbers</h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Real results that demonstrate our commitment to transforming Ethiopian businesses.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-8">
+            {[
+              { number: counters.businesses, suffix: "+", label: "Businesses Transformed", icon: <TrendingUp className="h-8 w-8" /> },
+              { number: counters.experience, suffix: "+", label: "Years of Experience", icon: <Award className="h-8 w-8" /> },
+              { number: counters.industries, suffix: "+", label: "Industries Served", icon: <Target className="h-8 w-8" /> },
+              { number: counters.satisfaction, suffix: "%", label: "Client Satisfaction Rate", icon: <Heart className="h-8 w-8" /> }
+            ].map((stat, index) => (
+              <Card key={index} className="counter-container text-center card-glow stagger-item">
+                <CardContent className="pt-6">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white">
+                    {stat.icon}
+                  </div>
+                  <div className="text-4xl md:text-5xl font-bold text-primary mb-2 counter-number">
+                    {stat.number}{stat.suffix}
+                  </div>
+                  <p className="text-gray-600 font-medium">{stat.label}</p>
                 </CardContent>
               </Card>
             ))}
