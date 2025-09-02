@@ -314,10 +314,19 @@ const About = () => {
       </section>
 
       {/* Company Stats */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Our Impact</h2>
+      <section className="py-20 bg-white relative">
+        <div 
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1662098963427-fe6b7724d998?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxvZmZpY2UlMjBlbnZpcm9ubWVudHxlbnwwfHx8Ymx1ZXwxNzU2ODExNjgyfDA&ixlib=rb-4.1.0&q=85')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-secondary/5"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4 text-glow">Our Impact</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               Numbers that reflect our commitment to transforming Ethiopian businesses.
             </p>
@@ -325,15 +334,20 @@ const About = () => {
 
           <div className="grid md:grid-cols-4 gap-8">
             {[
-              { number: "500+", label: "Businesses Transformed" },
-              { number: "20+", label: "Years of Experience" },
-              { number: "50+", label: "Industries Served" },
-              { number: "95%", label: "Client Satisfaction Rate" }
+              { number: "500+", label: "Businesses Transformed", icon: <TrendingUp className="h-8 w-8" /> },
+              { number: "20+", label: "Years of Experience", icon: <Award className="h-8 w-8" /> },
+              { number: "50+", label: "Industries Served", icon: <Target className="h-8 w-8" /> },
+              { number: "95%", label: "Client Satisfaction Rate", icon: <Heart className="h-8 w-8" /> }
             ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.number}</div>
-                <p className="text-gray-600 font-medium">{stat.label}</p>
-              </div>
+              <Card key={index} className="text-center card-glow stagger-item">
+                <CardContent className="pt-6">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white shadow-lg">
+                    {stat.icon}
+                  </div>
+                  <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.number}</div>
+                  <p className="text-gray-600 font-medium">{stat.label}</p>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
