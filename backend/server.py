@@ -8,6 +8,7 @@ import logging
 from pathlib import Path
 from typing import List, Optional
 from bson import ObjectId
+import uuid
 
 # Import our custom modules
 from database import connect_to_mongo, close_mongo_connection, get_database
