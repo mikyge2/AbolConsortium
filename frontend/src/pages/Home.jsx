@@ -75,17 +75,20 @@ const Home = () => {
     {
       title: "Results-Driven Approach",
       description: "We focus on delivering tangible outcomes that impact your bottom line.",
-      icon: <Target className="h-6 w-6 text-primary" />
+      icon: <Target className="h-6 w-6 text-primary" />,
+      delay: "0.1s"
     },
     {
       title: "Proven Expertise",
       description: "Decades of experience in Ethiopian business landscape and manufacturing sector.",
-      icon: <Award className="h-6 w-6 text-primary" />
+      icon: <Award className="h-6 w-6 text-primary" />,
+      delay: "0.2s"
     },
     {
       title: "Holistic Solutions",
       description: "Comprehensive approach addressing all aspects of your business challenges.",
-      icon: <Users className="h-6 w-6 text-primary" />
+      icon: <Users className="h-6 w-6 text-primary" />,
+      delay: "0.3s"
     }
   ];
 
