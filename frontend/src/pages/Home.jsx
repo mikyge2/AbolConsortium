@@ -247,18 +247,24 @@ const Home = () => {
       {/* Core Principles */}
       <section className="py-20 section-gradient">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Our Core Principles</h2>
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4 text-glow">Our Core Principles</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               The foundation of everything we do is built on these unwavering principles that guide our approach to business transformation.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {principles.map((principle, index) => (
-              <Card key={index} className="card-hover text-center">
+              <Card 
+                key={index} 
+                className="card-glow text-center perspective-card stagger-item"
+                style={{ animationDelay: principle.delay }}
+              >
                 <CardHeader>
                   <div className="flex justify-center mb-4">
-                    {principle.icon}
+                    <div className="w-16 h-16 bg-gradient-to-br from-secondary/20 to-primary/20 rounded-full flex items-center justify-center pulse-glow">
+                      {principle.icon}
+                    </div>
                   </div>
                   <CardTitle className="text-xl text-primary">{principle.title}</CardTitle>
                 </CardHeader>
