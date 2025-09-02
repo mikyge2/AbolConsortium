@@ -97,29 +97,43 @@ const About = () => {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 bg-white relative">
+        <div className="absolute inset-0 bg-mesh opacity-20"></div>
+        <div 
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1637665662134-db459c1bbb46?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHxjb3Jwb3JhdGUlMjB0ZWFtJTIwbWVldGluZ3xlbnwwfHx8Ymx1ZXwxNzU2ODExNjc3fDA&ixlib=rb-4.1.0&q=85')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        ></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="slide-up">
-              <div className="bg-gradient-to-br from-primary/5 to-secondary/10 p-8 rounded-2xl">
-                <Heart className="h-12 w-12 text-primary mb-6" />
-                <h2 className="text-3xl font-bold text-primary mb-4">Our Mission</h2>
+            <Card className="card-glow slide-in-left p-8">
+              <div className="text-center">
+                <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center pulse-glow">
+                  <Heart className="h-10 w-10 text-white" />
+                </div>
+                <h2 className="text-3xl font-bold text-primary mb-4 text-glow">Our Mission</h2>
                 <p className="text-lg text-gray-700 leading-relaxed">
                   To provide tailored solutions that optimize operations, enhance profitability, and ensure long-term business success. 
                   We are committed to healing businesses and, in doing so, strengthening the families and communities that depend on them.
                 </p>
               </div>
-            </div>
-            <div className="slide-up">
-              <div className="bg-gradient-to-br from-secondary/5 to-primary/10 p-8 rounded-2xl">
-                <Star className="h-12 w-12 text-secondary mb-6" />
-                <h2 className="text-3xl font-bold text-primary mb-4">Our Vision</h2>
+            </Card>
+            
+            <Card className="card-glow slide-in-right p-8">
+              <div className="text-center">
+                <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-secondary to-accent rounded-full flex items-center justify-center pulse-glow">
+                  <Star className="h-10 w-10 text-primary" />
+                </div>
+                <h2 className="text-3xl font-bold text-primary mb-4 text-glow">Our Vision</h2>
                 <p className="text-lg text-gray-700 leading-relaxed">
                   To be the beacon of hope for businesses, investments, and startups across Ethiopia and beyond. 
                   We envision a thriving business ecosystem where every enterprise has the tools and guidance needed to succeed.
                 </p>
               </div>
-            </div>
+            </Card>
           </div>
         </div>
       </section>
