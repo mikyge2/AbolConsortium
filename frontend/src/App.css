@@ -4,6 +4,13 @@
   --secondary: #ffc72c;
   --primary-rgb: 5, 43, 90;
   --secondary-rgb: 255, 199, 44;
+  --accent: #00a8ff;
+  --accent-rgb: 0, 168, 255;
+  --dark: #0a1929;
+  --dark-rgb: 10, 25, 41;
+  --glass: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --shadow-glow: 0 0 20px rgba(var(--accent-rgb), 0.3);
 }
 
 .App {
