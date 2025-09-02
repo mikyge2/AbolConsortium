@@ -50,17 +50,20 @@ const About = () => {
     {
       title: "Results-Driven Approach",
       description: "We measure our success by your success. Every strategy is designed to deliver measurable, sustainable results.",
-      icon: <TrendingUp className="h-6 w-6 text-primary" />
+      icon: <TrendingUp className="h-6 w-6 text-primary" />,
+      delay: "0.1s"
     },
     {
       title: "Proven Expertise",
       description: "Two decades of hands-on experience in Ethiopian business landscape, particularly in manufacturing and operations.",
-      icon: <Shield className="h-6 w-6 text-primary" />
+      icon: <Shield className="h-6 w-6 text-primary" />,
+      delay: "0.2s"
     },
     {
       title: "Holistic Approach",
       description: "We don't just solve isolated problems - we transform entire business ecosystems for comprehensive growth.",
-      icon: <Target className="h-6 w-6 text-primary" />
+      icon: <Target className="h-6 w-6 text-primary" />,
+      delay: "0.3s"
     }
   ];
 
