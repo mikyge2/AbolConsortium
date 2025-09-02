@@ -104,10 +104,10 @@ const Services = () => {
       </section>
 
       {/* Process Section */}
-      <section className="py-20 section-gradient">
+      <section className="py-20 futuristic-gradient">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Our Proven Process</h2>
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4 text-glow">Our Proven Process</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               We follow a systematic approach to ensure maximum impact and sustainable results for your business.
             </p>
@@ -118,31 +118,42 @@ const Services = () => {
               {
                 step: "01",
                 title: "Diagnose",
-                description: "Comprehensive business health assessment to identify core issues and opportunities."
+                description: "Comprehensive business health assessment to identify core issues and opportunities.",
+                icon: <Target className="h-6 w-6" />
               },
               {
                 step: "02", 
                 title: "Analyze",
-                description: "Deep dive into your operations, finances, and market position to understand root causes."
+                description: "Deep dive into your operations, finances, and market position to understand root causes.",
+                icon: <TrendingUp className="h-6 w-6" />
               },
               {
                 step: "03",
                 title: "Treat",
-                description: "Implement targeted solutions and strategies tailored to your specific business needs."
+                description: "Implement targeted solutions and strategies tailored to your specific business needs.",
+                icon: <Zap className="h-6 w-6" />
               },
               {
                 step: "04",
                 title: "Heal",
-                description: "Monitor progress and ensure sustainable growth with ongoing support and optimization."
+                description: "Monitor progress and ensure sustainable growth with ongoing support and optimization.",
+                icon: <Rocket className="h-6 w-6" />
               }
             ].map((process, index) => (
-              <div key={index} className="text-center group">
-                <div className="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 group-hover:bg-secondary group-hover:text-primary transition-colors">
-                  {process.step}
-                </div>
-                <h3 className="text-xl font-semibold text-primary mb-2">{process.title}</h3>
-                <p className="text-gray-600">{process.description}</p>
-              </div>
+              <Card key={index} className="text-center group card-glow stagger-item">
+                <CardContent className="pt-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-primary to-secondary text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                    {process.step}
+                  </div>
+                  <div className="flex items-center justify-center gap-2 mb-3">
+                    <div className="w-8 h-8 bg-secondary/20 rounded-full flex items-center justify-center text-primary">
+                      {process.icon}
+                    </div>
+                    <h3 className="text-xl font-semibold text-primary">{process.title}</h3>
+                  </div>
+                  <p className="text-gray-600">{process.description}</p>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
