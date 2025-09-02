@@ -280,25 +280,41 @@ const Home = () => {
       </section>
 
       {/* Service Highlights */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">What We Do</h2>
+      <section className="py-20 bg-white relative">
+        <div className="absolute inset-0 bg-mesh opacity-20"></div>
+        <div 
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1542983396-d903783bb96b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwzfHxidXNpbmVzcyUyMHRlY2hub2xvZ3l8ZW58MHx8fGJsdWV8MTc1NjgxMTI2OHww&ixlib=rb-4.1.0&q=85')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        ></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16 fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4 text-glow">What We Do</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               Comprehensive business solutions designed to address every aspect of your operational challenges.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {serviceHighlights.map((service, index) => (
-              <div key={index} className="flex items-center space-x-3 p-4 rounded-lg border border-gray-200 hover:border-primary/30 transition-colors">
-                <CheckCircle className="h-6 w-6 text-secondary flex-shrink-0" />
+              <div 
+                key={index} 
+                className="flex items-center space-x-3 p-4 rounded-lg glass-card hover:bg-primary/5 transition-all duration-300 scale-on-hover stagger-item border-glow"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="w-10 h-10 bg-gradient-to-br from-secondary to-accent rounded-full flex items-center justify-center flex-shrink-0">
+                  <CheckCircle className="h-6 w-6 text-white" />
+                </div>
                 <span className="text-gray-700 font-medium">{service}</span>
               </div>
             ))}
           </div>
-          <div className="text-center mt-12">
-            <Button asChild size="lg" className="btn-primary">
+          <div className="text-center mt-12 fade-in">
+            <Button asChild size="lg" className="btn-primary scale-on-hover">
               <Link to="/services" className="inline-flex items-center gap-2">
+                <Sparkles className="h-5 w-5" />
                 Explore All Services
                 <ArrowRight className="h-5 w-5" />
               </Link>
