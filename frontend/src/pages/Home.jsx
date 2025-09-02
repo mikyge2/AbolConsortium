@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { ArrowRight, CheckCircle, TrendingUp, Users, Target, Award, Heart } from 'lucide-react';
+import { ArrowRight, CheckCircle, TrendingUp, Users, Target, Award, Heart, Zap, Sparkles, Rocket } from 'lucide-react';
 
 const Home = () => {
   const principles = [
