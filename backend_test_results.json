@@ -1,95 +1,185 @@
 {
   "Root Endpoint": {
-    "success": false,
-    "message": "API root endpoint failed (Status: 502)",
-    "details": "",
-    "timestamp": "2025-09-02T11:23:24.014891"
+    "success": true,
+    "message": "API root endpoint responding correctly",
+    "details": {
+      "message": "ABOL Consortium API",
+      "version": "1.0.0",
+      "status": "running"
+    },
+    "timestamp": "2025-09-02T11:24:19.092095"
   },
   "Authentication Login": {
-    "success": false,
-    "message": "Login failed (Status: 502)",
-    "details": "",
-    "timestamp": "2025-09-02T11:23:24.069999"
+    "success": true,
+    "message": "Admin login successful with valid token",
+    "details": {
+      "token_type": "bearer",
+      "user_role": "admin"
+    },
+    "timestamp": "2025-09-02T11:24:19.431965"
   },
   "Authentication Verify": {
-    "success": false,
-    "message": "No auth token available for verification",
-    "details": null,
-    "timestamp": "2025-09-02T11:23:24.070038"
+    "success": true,
+    "message": "Token verification successful",
+    "details": {
+      "id": "68b6d3ce39804f52ae2942fd",
+      "username": "admin",
+      "email": "admin@abolconsortium.com",
+      "name": "Admin User",
+      "role": "admin"
+    },
+    "timestamp": "2025-09-02T11:24:19.487512"
   },
   "Blog Get Posts": {
-    "success": false,
-    "message": "Failed to retrieve blog posts (Status: 502)",
-    "details": "",
-    "timestamp": "2025-09-02T11:23:24.120142"
+    "success": true,
+    "message": "Retrieved 3 blog posts successfully",
+    "details": {
+      "post_count": 3,
+      "first_post_title": "Transforming Manufacturing Efficiency in Ethiopia"
+    },
+    "timestamp": "2025-09-02T11:24:19.549992"
+  },
+  "Blog Pagination": {
+    "success": true,
+    "message": "Blog pagination working correctly",
+    "details": {
+      "requested_limit": 2,
+      "returned_count": 2
+    },
+    "timestamp": "2025-09-02T11:24:19.604879"
+  },
+  "Blog Category Filter": {
+    "success": true,
+    "message": "Category filtering working for 'Manufacturing'",
+    "details": {
+      "category": "Manufacturing",
+      "filtered_count": 1
+    },
+    "timestamp": "2025-09-02T11:24:19.659539"
+  },
+  "Blog Search": {
+    "success": true,
+    "message": "Blog search functionality working",
+    "details": {
+      "search_term": "business",
+      "results_count": 2
+    },
+    "timestamp": "2025-09-02T11:24:19.710652"
   },
   "Blog Get Single Post": {
-    "success": false,
-    "message": "Cannot test single post - no posts available",
-    "details": "",
-    "timestamp": "2025-09-02T11:23:24.174364"
+    "success": true,
+    "message": "Single blog post retrieval successful",
+    "details": {
+      "post_id": "68b6d3ce39804f52ae2942fe",
+      "post_title": "Transforming Manufacturing Efficiency in Ethiopia",
+      "comments_count": 1
+    },
+    "timestamp": "2025-09-02T11:24:19.817740"
   },
   "Blog Categories": {
-    "success": false,
-    "message": "Failed to retrieve categories (Status: 502)",
-    "details": "",
-    "timestamp": "2025-09-02T11:23:24.227693"
+    "success": true,
+    "message": "Retrieved 3 blog categories",
+    "details": {
+      "categories": [
+        "Finance",
+        "Leadership",
+        "Manufacturing"
+      ]
+    },
+    "timestamp": "2025-09-02T11:24:19.868304"
   },
   "Blog Add Comment": {
-    "success": false,
-    "message": "Cannot test comments - no posts available",
-    "details": "",
-    "timestamp": "2025-09-02T11:23:24.280374"
+    "success": true,
+    "message": "Comment added successfully",
+    "details": {
+      "post_id": "68b6d3ce39804f52ae2942fe",
+      "comment_id": "e9a4ba24-5860-4398-8347-b9969b802a4b",
+      "author": "Hanan Ahmed"
+    },
+    "timestamp": "2025-09-02T11:24:19.978106"
   },
   "Blog Create Post (Admin)": {
-    "success": false,
-    "message": "No auth token for admin testing",
-    "details": null,
-    "timestamp": "2025-09-02T11:23:24.280415"
+    "success": true,
+    "message": "Admin blog post creation successful",
+    "details": {
+      "post_id": "68b6d3e439804f52ae294309",
+      "title": "Test Blog Post from Automated Testing",
+      "category": "Testing"
+    },
+    "timestamp": "2025-09-02T11:24:20.032535"
   },
   "Contact Form Submission": {
-    "success": false,
-    "message": "Contact form submission failed (Status: 502)",
-    "details": "",
-    "timestamp": "2025-09-02T11:23:24.329949"
+    "success": true,
+    "message": "Contact form submitted successfully",
+    "details": {
+      "submitted_by": "Yohannes Tadesse",
+      "email": "yohannes.tadesse@example.com"
+    },
+    "timestamp": "2025-09-02T11:24:20.085547"
   },
-  "Contact Admin Endpoints": {
-    "success": false,
-    "message": "No auth token for admin testing",
-    "details": null,
-    "timestamp": "2025-09-02T11:23:24.329988"
+  "Contact Get Submissions (Admin)": {
+    "success": true,
+    "message": "Retrieved 1 contact submissions",
+    "details": {
+      "submissions_count": 1
+    },
+    "timestamp": "2025-09-02T11:24:20.137633"
+  },
+  "Contact Update Status (Admin)": {
+    "success": true,
+    "message": "Contact status updated successfully",
+    "details": {
+      "submission_id": "68b6d3e439804f52ae29430a",
+      "new_status": "read"
+    },
+    "timestamp": "2025-09-02T11:24:20.187866"
   },
   "Team Members Endpoint": {
-    "success": false,
-    "message": "Failed to retrieve team members (Status: 502)",
-    "details": "",
-    "timestamp": "2025-09-02T11:23:24.383139"
+    "success": true,
+    "message": "Retrieved 3 team members successfully",
+    "details": {
+      "members_count": 3,
+      "first_member": "Engineer Getu Kebede",
+      "position": "Founder & CEO"
+    },
+    "timestamp": "2025-09-02T11:24:20.239721"
   },
   "Services Endpoint": {
-    "success": false,
-    "message": "Failed to retrieve services (Status: 502)",
-    "details": "",
-    "timestamp": "2025-09-02T11:23:24.433738"
+    "success": true,
+    "message": "Retrieved 5 services successfully",
+    "details": {
+      "services_count": 5,
+      "first_service": "Business Strategy & Operations Management",
+      "features_count": 5
+    },
+    "timestamp": "2025-09-02T11:24:20.294793"
   },
   "Admin Dashboard Stats": {
-    "success": false,
-    "message": "No auth token for admin testing",
-    "details": null,
-    "timestamp": "2025-09-02T11:23:24.433786"
+    "success": true,
+    "message": "Dashboard statistics retrieved successfully",
+    "details": {
+      "total_blog_posts": 4,
+      "new_messages": 0,
+      "total_messages": 1,
+      "blog_comments": 3
+    },
+    "timestamp": "2025-09-02T11:24:20.352728"
   },
   "Admin Notifications": {
-    "success": false,
-    "message": "No auth token for admin testing",
-    "details": null,
-    "timestamp": "2025-09-02T11:23:24.433794"
+    "success": true,
+    "message": "Admin notifications retrieved successfully",
+    "details": {
+      "new_messages": 0
+    },
+    "timestamp": "2025-09-02T11:24:20.409329"
   },
   "Unauthorized Access Protection": {
-    "success": false,
-    "message": "Some protected endpoints not properly secured",
+    "success": true,
+    "message": "All protected endpoints properly secured",
     "details": {
-      "total_endpoints": 3,
-      "secured_endpoints": 0
+      "protected_endpoints": 3,
+      "properly_secured": 3
     },
-    "timestamp": "2025-09-02T11:23:24.585909"
+    "timestamp": "2025-09-02T11:24:20.558508"
   }
 }
