@@ -401,24 +401,39 @@ const Home = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 hero-gradient text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Ready to Transform Your Business?
-          </h2>
-          <p className="text-xl mb-8 text-gray-200">
-            Join the hundreds of Ethiopian businesses that have achieved remarkable growth with our guidance.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="btn-secondary text-lg px-8 py-4">
-              <Link to="/contact" className="inline-flex items-center gap-2">
-                Start Your Transformation
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-primary">
-              <Link to="/about">Learn More About Us</Link>
-            </Button>
+      <section className="py-20 hero-gradient text-white particle-bg relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-secondary/20"></div>
+        <div 
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1700575083904-d5e3279a8cb8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBjb25zdWx0aW5nfGVufDB8fHxibHVlfDE3NTY4MTEyNzV8MA&ixlib=rb-4.1.0&q=85')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        ></div>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <div className="fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-glow">
+              Ready to Transform Your Business?
+            </h2>
+            <p className="text-xl mb-8 text-gray-200">
+              Join the hundreds of Ethiopian businesses that have achieved remarkable growth with our guidance.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button asChild size="lg" className="btn-secondary text-lg px-8 py-4 scale-on-hover">
+                <Link to="/contact" className="inline-flex items-center gap-2">
+                  <Rocket className="h-5 w-5" />
+                  Start Your Transformation
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="btn-glass text-lg px-8 py-4">
+                <Link to="/about" className="inline-flex items-center gap-2">
+                  <Users className="h-5 w-5" />
+                  Learn More About Us
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
