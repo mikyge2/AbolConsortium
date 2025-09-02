@@ -60,18 +60,19 @@ const Services = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 bg-white relative">
+        <div className="absolute inset-0 bg-mesh opacity-20"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12">
             {mockServices.map((service, index) => (
-              <Card key={service.id} className="card-hover slide-up">
+              <Card key={service.id} className="card-glow slide-up perspective-card">
                 <CardHeader>
                   <div className="flex items-start space-x-4">
-                    <div className="bg-primary/10 p-3 rounded-lg">
+                    <div className="bg-gradient-to-br from-primary/20 to-secondary/20 p-3 rounded-lg pulse-glow">
                       {iconMap[service.icon]}
                     </div>
                     <div className="flex-1">
-                      <CardTitle className="text-xl text-primary mb-2">
+                      <CardTitle className="text-xl text-primary mb-2 text-glow">
                         {service.title}
                       </CardTitle>
                       <CardDescription className="text-gray-600">
@@ -82,10 +83,15 @@ const Services = () => {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <h4 className="font-semibold text-gray-800 mb-3">Key Features:</h4>
+                    <h4 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-secondary" />
+                      Key Features:
+                    </h4>
                     {service.features.map((feature, featureIndex) => (
-                      <div key={featureIndex} className="flex items-start space-x-3">
-                        <CheckCircle className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
+                      <div key={featureIndex} className="flex items-start space-x-3 stagger-item">
+                        <div className="w-6 h-6 bg-gradient-to-br from-secondary to-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <CheckCircle className="h-4 w-4 text-white" />
+                        </div>
                         <span className="text-gray-700">{feature}</span>
                       </div>
                     ))}
